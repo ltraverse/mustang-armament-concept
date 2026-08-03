@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed &amp; why — Mustang Armament concept</title>
+<meta name="description" content="A UX audit of mustangarmament.com, a clean-slate design concept, and a recommended technology stack for a firearms retailer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0c0e;--ink2:#14161a;--red:#d81f18;--muted:#8b9099;--muted2:#5b6068;
+--line:rgba(255,255,255,.10);--amber:#f5a623;--green:#3fb950;
+--disp:'Barlow Condensed',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#e8e9eb;font-family:var(--body);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+a{color:var(--red)}
+h1,h2,h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.01em;line-height:1.06;margin:0}
+h1{font-size:clamp(2.3rem,5.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:3.4rem 0 1.1rem;padding-top:2.4rem;border-top:1px solid var(--line)}
+h3{font-size:1.22rem;margin:2rem 0 .6rem;color:#fff}
+.eyebrow{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:var(--red)}
+header.top{padding:4.5rem 0 2.5rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14161a,var(--ink))}
+.lede{color:#c9ccd1;font-size:1.1rem;max-width:70ch}
+p{max-width:74ch}
+.muted{color:var(--muted)}
+code{background:#000;border:1px solid var(--line);padding:.12em .42em;font-size:.87em;border-radius:2px;color:#e8e9eb}
+.back{display:inline-flex;gap:.5rem;font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.88rem;margin-bottom:1.6rem}
+
+table{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:.9rem}
+th,td{text-align:left;padding:.72rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--disp);text-transform:uppercase;letter-spacing:.07em;font-size:.82rem;color:#fff;background:var(--ink2)}
+td b{color:#fff}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+
+.callout{border-left:3px solid var(--red);background:var(--ink2);padding:1.3rem 1.5rem;margin:1.8rem 0}
+.callout.amber{border-left-color:var(--amber)}
+.callout.green{border-left-color:var(--green)}
+.callout p{margin:.4rem 0}
+.callout .k{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.86rem;color:#fff;display:block;margin-bottom:.35rem}
+
+ul,ol{max-width:74ch;padding-left:1.3rem}
+li{margin:.45rem 0}
+li b{color:#fff}
+
+.badge{display:inline-block;font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;padding:.14rem .48rem;border-radius:2px;white-space:nowrap}
+.b-ok{background:rgba(63,185,80,.16);color:#6ee87f;border:1px solid rgba(63,185,80,.35)}
+.b-warn{background:rgba(245,166,35,.14);color:var(--amber);border:1px solid rgba(245,166,35,.35)}
+.b-bad{background:rgba(216,31,24,.16);color:#ff6b62;border:1px solid rgba(216,31,24,.38)}
+.legend{font-size:.84rem;color:var(--muted);margin:1rem 0 1.6rem;display:flex;gap:1.2rem;flex-wrap:wrap}
+
+.stack{display:grid;gap:1rem;margin:1.6rem 0}
+.layer{border:1px solid var(--line);background:var(--ink2);padding:1.1rem 1.3rem;display:grid;grid-template-columns:150px 1fr;gap:1.2rem;align-items:start}
+.layer .nm{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--red);font-size:.95rem}
+.layer .bd{font-size:.91rem}
+.layer .bd b{color:#fff}
+@media(max-width:640px){.layer{grid-template-columns:1fr;gap:.3rem}table{font-size:.82rem}th,td{padding:.55rem .5rem}}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding:2.4rem 0 4rem;color:var(--muted2);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="back" href="index.html">← Back to the concept</a>
+  <div class="eyebrow">Mustang Armament · design &amp; build review</div>
+  <h1>What changed,<br>and why it matters.</h1>
+  <p class="lede">An audit of the current site, a clean-slate concept built from your own products and photography, and an honest recommendation for what to build it on.</p>
+</div></header>
+
+<div class="wrap">
+
+<h2>The one finding that decides everything</h2>
+
+<div class="callout">
+  <span class="k">Your platform cannot do this design</span>
+  <p>The current site runs on <b>AmmoReady</b>. Its own customization documentation lists exactly ten things you're allowed to change: menu links, the slideshow banner, the homepage, a custom page, slider dimensions, logo/favicon, a custom product page, content widgets, the Design tab, and blog posts.</p>
+  <p><b>There is no custom CSS, no theme editing, and no template access.</b> Not restricted — absent.</p>
+  <p class="muted">Source: <a href="https://docs.ammoready.com/en/collections/72825-customizing-your-ammoready-website">docs.ammoready.com — Customizing your AmmoReady website</a></p>
+</div>
+
+<p>This reframes the whole conversation. The broken header, the dead space, the empty section headers, the postage-stamp product photos — those aren't things the previous owner neglected to fix. They're mostly things <b>the platform doesn't let anyone fix.</b> A better-configured AmmoReady store is still an AmmoReady store.</p>
+
+<p>So the question isn't "can this be tidied up." It's <b>"is the storefront worth owning."</b> For a builder charging $2,900–$6,000 for hand-finished rifles, the answer is probably yes.</p>
+
+<h2>What's wrong now</h2>
+
+<p>Ranked by damage relative to how hard it is to fix. Everything here was verified against the live site or its source on 2 August 2026.</p>
+
+<table>
+<thead><tr><th style="width:32%">Problem</th><th>What's actually happening</th></tr></thead>
+<tbody>
+<tr><td><b>Photos gutted</b> <span class="badge b-bad">worst</span></td><td>Your product images sit on the CDN at <b>5303×1801</b> pixels. The site serves them at <code>resize=width:230,height:150</code>. A $4,449 Damascus build is delivered as a 230-pixel thumbnail. <b>The good photos already exist and are already paid for.</b></td></tr>
+<tr><td><b>Link previews are blank</b></td><td><code>og:title</code>, <code>og:image</code>, <code>og:description</code> and <code>description</code> are all present but set to <b>empty strings</b>. Every time someone posts your link — a YouTube description, a text, Discord, Facebook — it renders as a bare URL with no image and no title. For a shop that gets found through video, this is a direct leak.</td></tr>
+<tr><td><b>Header is structurally broken</b></td><td>Logo, then ~200px of dead white space, then a nav row, then more dead space, then a second nav row, then the cart and search icons stranded alone in the middle of the page. The navigation markup is duplicated twice in the source.</td></tr>
+<tr><td><b>Catalog hidden in a carousel</b></td><td>All 24 rifles live inside one horizontal strip showing 4 at a time. Worse: hovering it <b>captures your mouse wheel</b> and the page stops scrolling — reproduced directly.</td></tr>
+<tr><td><b>Visibly unfinished</b></td><td>A <b>FEATURED CATEGORIES</b> heading with nothing under it. <b>POPULAR FIREARMS → "No results right now, check back later."</b> The <b>See More</b> link under your in-stock rifles goes to the Contact page. A live typo in the nav: <code>.223 Wylde/5.56 "Fox</code> — unclosed quote.</td></tr>
+<tr><td><b>No pitch above the fold</b></td><td>You land on a cropped rifle photo with no headline and nothing to click. The actual positioning — veteran- and family-owned — is below the fold in a thin red strip. The 27-year Marine Corps story is in a truncated footer paragraph behind "Continue Reading."</td></tr>
+<tr><td><b>Nav labels are SEO copy</b></td><td>One menu item reads <code>MUSTANG "CHESTY SERIES" FIREARMS (AS SEEN ON HONEST OUTLAW / PEWVIEW / FAT ELECTRICIAN)</code> and consumes the entire bar.</td></tr>
+<tr><td><b>Unclean URLs</b></td><td><code>/pages/mustang-chesty-series-firearms-a45d6ca9-ae82-4e7a-8873-7a570ce1a9a5</code>. On-sale lives at <code>/pages/my-collections</code>. Auto-generated slugs that were never renamed.</td></tr>
+<tr><td><b>Trust signals read amateur</b></td><td>Contact is a <b>@gmail.com</b> address. The footer's entire Shop column is one link. No street address, phone, or hours anywhere for a physical FFL. The manual and warranty is a <b>.docx download</b>.</td></tr>
+<tr><td><b>Deprecated tag filled, real ones empty</b></td><td>The <code>keywords</code> meta tag — ignored by every search engine since roughly 2009 — is populated. The description that search engines actually display is blank. That single detail dates the whole build.</td></tr>
+</tbody>
+</table>
+
+<div class="callout green">
+  <span class="k">And one honest correction</span>
+  <p>I first read the mobile <code>viewport</code> tag as missing, which would have meant the site wasn't responsive at all. <b>It's there and it's correct.</b> My check assumed a different attribute order. The site is nominally responsive-capable — don't let anyone tell you otherwise.</p>
+</div>
+
+<h2>What's already good</h2>
+
+<p>This is the part worth being clear about, because it's the reason a rebuild is worth doing at all rather than a rescue job.</p>
+
+<ul>
+<li><b>The builds and the photography are genuinely strong.</b> Billet receivers, Damascus and battleworn Cerakote work, consistent studio-style shots against the same brick. The images are high-resolution and well-lit. The site is actively hiding them.</li>
+<li><b>The founder story is a real differentiator.</b> A Marine "Mustang" — commissioned up from the enlisted ranks — building a rifle called a Mustang. Twenty-seven years: fifteen enlisted, twelve commissioned. That's the brand, and right now it's a truncated footer paragraph.</li>
+<li><b>Reviews name the builder personally.</b> Customers write "Brian built me an incredible rifle." That's the most valuable copy on the site and it's in a carousel below two empty sections.</li>
+<li><b>Real brand partnerships</b> — Holosun, SB Tactical, Meprolight, GBRS Group, FoldAR, Next Level.</li>
+<li><b>Financing is already wired</b> on every single product.</li>
+</ul>
+
+<p><b>Everything a premium custom builder needs is already there and already paid for.</b> It's being rendered at 230×150 inside a template nobody can edit. That's the whole story.</p>
+
+<h2>The concept</h2>
+
+<p>The <a href="index.html">homepage concept</a> uses <b>your actual products, your actual prices, and your actual photographs</b> — pulled live from your own CDN at full resolution. Nothing in it is stock imagery or filler copy. Specifically:</p>
+
+<ul>
+<li><b>Photos at the size you shot them.</b> Same files, served at 700–2200px instead of 230px. This single change does more than everything else combined.</li>
+<li><b>A hero that says what you do</b> and gives two things to click.</li>
+<li><b>A grid, not a carousel.</b> Twelve rifles visible at once, each with caliber, price, financing and stock state. Sold-out items become a waitlist instead of a dead end.</li>
+<li><b>The three series as real entry points</b>, with a from-price on each — so a visitor can self-sort by budget in one look.</li>
+<li><b>The Marine Corps story given actual space</b>, with the 27/15/12 numbers pulled out.</li>
+<li><b>Reviews raised up</b> to where they do work.</li>
+<li><b>A footer with the things a buyer looks for</b> — FFL transfer info, shipping, warranty, returns, hours. Fields you must supply are marked in <span style="color:var(--amber)">amber</span>; I did not invent an address, a phone number or a license number.</li>
+<li><b>Filled-in link previews</b>, so posting the URL produces a card with a rifle in it.</li>
+</ul>
+
+<p class="muted">One design note: your logo is black linework over a light grey flag, so it only works on a light background. That's why the header is light rather than black. It's a good mark — it just needs a light-ground or a supplied single-colour version for dark use.</p>
+
+<h2>Recommended stack</h2>
+
+<p>Firearms retail breaks most normal web advice, because the hard constraint isn't design — it's <b>who will process the payments and who will carry the compliance.</b> Here's what's actually true right now.</p>
+
+<div class="legend">
+  <span><span class="badge b-ok">verified</span> read on the provider's own page</span>
+  <span><span class="badge b-warn">secondary</span> reported by third parties, not confirmed at source</span>
+  <span><span class="badge b-bad">unconfirmed</span> could not be established</span>
+</div>
+
+<h3>Payments — check this before anything else</h3>
+
+<table>
+<thead><tr><th style="width:24%">Provider</th><th style="width:20%">Firearms?</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><b>Square</b></td><td><span class="badge b-bad">Prohibited</span></td><td><span class="badge b-ok">verified</span> General Terms §3(10), effective 2026-06-01, bans use "for the sale of firearms, firearm parts, ammunition, weapons."</td></tr>
+<tr><td><b>Shopify Payments</b></td><td><span class="badge b-bad">Prohibited</span></td><td><span class="badge b-warn">secondary</span> Effectively rules out Shopify as a platform regardless of its design merits.</td></tr>
+<tr><td><b>PayPal / Braintree</b></td><td><span class="badge b-bad">Prohibited</span></td><td><span class="badge b-warn">secondary</span> Both list firearms and parts as prohibited. Primary policy pages were script-gated when checked.</td></tr>
+<tr><td><b>Stripe</b></td><td><span class="badge b-warn">Restricted</span></td><td><span class="badge b-ok">verified</span> <b>This changed, and most people don't know it.</b> As of 2026-05-13 Stripe lists firearms under <em>Restricted</em>, not Prohibited — "Legal firearms and other weapons (Limited availability)," naming rifles, shotguns, pistols and suppressors. Requires approval from Stripe sales. Whether they'd actually approve complete AR-15s is not stated. Worth one email; don't build on the assumption.</td></tr>
+<tr><td><b>Authorize.net</b> via a firearms ISO</td><td><span class="badge b-ok">Works</span></td><td><span class="badge b-warn">secondary</span> The standard industry route. Authorize.net is only a gateway — firearms-friendliness comes from the merchant account behind it. Providers marketing this: Soar Payments, Easy Pay Direct, TacticalPay, Tasker Payment Gateways. Expect <b>~3.5–5% + per-transaction</b>, versus ~2.9% mainstream.</td></tr>
+</tbody>
+</table>
+
+<h3>Platform</h3>
+
+<table>
+<thead><tr><th style="width:24%">Option</th><th style="width:18%">Cost</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><b>BigCommerce</b><br><span class="muted">+ custom front end</span></td><td>~$1,000–1,500/mo</td><td><b>Recommended.</b> <span class="badge b-warn">secondary</span> Reported to explicitly permit licensed dealers, and documents headless use with Next.js / Astro — meaning a front end exactly like the concept. One named precedent: <b>Staccato</b> runs BigCommerce + Next.js. Caveat worth knowing: Staccato is a manufacturer, not a dealer doing transfers, so it doesn't prove the compliance half.</td></tr>
+<tr><td><b>WooCommerce</b><br><span class="muted">self-hosted</span></td><td>Free + $500–1,500/yr</td><td><b>Cheaper, more hands-on.</b> <span class="badge b-warn">secondary</span> Unlimited design control; named firearms users include <b>Barrett</b> and <b>AT3 Tactical</b>. You own updates, security and compliance wiring — fine with a developer on call, painful without one.</td></tr>
+<tr><td><b>AmmoReady</b><br><span class="muted">stay put</span></td><td>$179–999/mo<br>+ $500–2,000 setup</td><td><span class="badge b-ok">verified</span> Cheapest and handles compliance and dropship. But: <b>no CSS or template access</b>, distributor feeds are a <b>$69/mo add-on</b>, the API is a <b>$99/mo add-on</b>, and plans are <b>capped by monthly order count</b> (75 / 150 / 250). You cannot build this design here.</td></tr>
+<tr><td><b>Gearfire</b></td><td>$149–249/mo</td><td><span class="badge b-warn">secondary</span> Direct AmmoReady competitor, cheaper, unlimited distributors on the higher tier. <b>No public API or headless documentation found</b> — likely the same design ceiling. Also reported to charge per-integration fees.</td></tr>
+<tr><td><b>Shopify</b></td><td>—</td><td><span class="badge b-bad">Ruled out</span> on payments.</td></tr>
+</tbody>
+</table>
+
+<h3>The two pieces AmmoReady is currently doing for you</h3>
+
+<p>Any rebuild has to replace these, and this is where rebuilds get underestimated:</p>
+
+<ul>
+<li><b>Distributor dropship feeds.</b> Your accessories business runs on them. <span class="badge b-ok">verified</span> RSR Group offers a REST API plus FTP feeds; Lipsey's has an API requiring separate dealer and fulfillment credentials; Davidson's is FTP-based. Sports South, Zanders, Bill Hicks and Kinsey's are widely integrated but their own API terms weren't confirmed. Important: <b>you always order through your own distributor accounts</b> — no integration layer replaces the dealer relationship. Middleware exists for this (Flxpoint; 2AData "Trinity" at ~$299/mo).</li>
+<li><b>FFL transfer routing and compliance.</b> Routing orders to the buyer's dealer, blocking restricted items by state, age verification. On BigCommerce this moves into the middleware layer. Flxpoint claims to do it; <b>that claim is vendor marketing and I did not find an audited firearms example.</b> Treat it as the main integration risk of the rebuild.</li>
+</ul>
+
+<h3>The single cheapest path — and the call to make first</h3>
+
+<div class="callout amber">
+  <span class="k">Ask AmmoReady what their API actually exposes</span>
+  <p>AmmoReady sells an <b>API add-on at $99/month</b> <span class="badge b-ok">verified</span>. If that API exposes products, inventory and orders, you could <b>keep AmmoReady as the compliance and dropship engine and put a custom front end like this concept on top of it</b> — getting the design without rebuilding the hard, regulated half.</p>
+  <p>There's weak supporting evidence this is done: a third-party developer advertises an AmmoReady-to-WooCommerce API plugin.</p>
+  <p><b>But <code>api.ammoready.com</code> is script-gated and its actual capabilities could not be confirmed.</b> Read vs. write, what objects it exposes, whether checkout can live outside their storefront — all unknown. That's one phone call, and it decides between a $99/month add-on and a $15,000+/year replatform. <b>Make that call before anything else.</b></p>
+</div>
+
+<h3>If the answer is no, build it this way</h3>
+
+<div class="stack">
+  <div class="layer"><div class="nm">Front end</div><div class="bd"><b>Astro or Next.js</b>, deployed on Cloudflare Pages or Netlify. Static-first, fast, and total design control — this concept is plain HTML and CSS, so it ports directly.</div></div>
+  <div class="layer"><div class="nm">Commerce</div><div class="bd"><b>BigCommerce</b> (headless) — catalog, cart, checkout, orders. Firearms-permissive at the terms level; verify in writing before signing.</div></div>
+  <div class="layer"><div class="nm">Payments</div><div class="bd"><b>Authorize.net</b> behind a firearms-friendly merchant account (Soar, Easy Pay Direct, TacticalPay). Ask Stripe in parallel now that they list firearms as restricted rather than prohibited — if they approve you, the economics improve materially.</div></div>
+  <div class="layer"><div class="nm">Distributors</div><div class="bd"><b>Flxpoint or 2AData Trinity</b> against your own RSR / Lipsey's / Davidson's / Sports South accounts.</div></div>
+  <div class="layer"><div class="nm">Compliance</div><div class="bd"><b>FFL routing + state restrictions + age gate.</b> Get this demonstrated on a live firearms store before you commit — it's the least-verified layer in the whole plan.</div></div>
+  <div class="layer"><div class="nm">Images</div><div class="bd">Keep the existing CDN or move to Cloudflare Images. Either way, <b>stop serving 230px.</b></div></div>
+</div>
+
+<h2>What to do this week, in order</h2>
+
+<ol>
+<li><b>Fill in the four empty meta fields.</b> Free, takes ten minutes, and immediately fixes every link you post. Do this today regardless of what you decide about the platform.</li>
+<li><b>Raise the product image size</b> in whatever setting controls it — or ask AmmoReady support directly, since there's no CSS access.</li>
+<li><b>Fix the "See More" link</b> (it goes to Contact) and <b>hide the two empty sections</b>.</li>
+<li><b>Rename the nav items</b> and close the quote in <code>.223 Wylde/5.56 "Fox</code>.</li>
+<li><b>Put a real phone number and address in the footer.</b> The gmail address is costing you sales on a $4,000 product.</li>
+<li><b>Call AmmoReady about the API.</b> Everything above this line is cosmetic; this is the one that decides the next two years.</li>
+</ol>
+
+<div class="callout">
+  <span class="k">The honest summary</span>
+  <p>Steps 1–5 are free and worth doing this week no matter what. They will not get you this design — <b>the platform structurally cannot render it.</b> If the storefront matters as much as the rifles do, the rebuild is real work with a real compliance risk, and it's worth scoping properly rather than starting.</p>
+</div>
+
+<footer><div class="wrap" style="padding:0">
+  <p style="margin:0 0 .5rem">Concept and audit prepared 2 August 2026. Every claim about the current site was verified against the live page or its source; every claim about a third-party platform is marked with how strongly it's sourced.</p>
+  <p style="margin:0"><b>Not affiliated with Mustang Armament &amp; Consulting.</b> Products, prices, photography and copy belong to Mustang Armament and are used here only to illustrate a design concept. <a href="index.html">← Back to the concept</a></p>
+</div></footer>
+
+</div>
+</body>
+</html>
