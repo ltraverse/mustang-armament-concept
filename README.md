@@ -1,48 +1,80 @@
-# Mustang Armament — clean-slate concept
+# Mustang Armament — website concepts (unofficial)
 
-A design concept and build recommendation for [mustangarmament.com](https://www.mustangarmament.com/).
+An unaffiliated set of website concepts for [mustangarmament.com](https://www.mustangarmament.com/),
+built by a customer. **Not affiliated with, endorsed by, or connected to Mustang Armament &
+Consulting LLC.** Nothing here is for sale, no data is collected, and every control is inert.
 
-- **`index.html`** — clean-slate homepage concept. Uses Mustang Armament's real products, real prices
-  and real photography, pulled live from their own CDN at full resolution.
-- **`why.html`** — the UX audit of the current site, what changed in the concept and why, and a
-  recommended technology stack for a firearms retailer.
+**Live:** <https://ltraverse.github.io/mustang-armament-concept/>
 
-## Why this exists
+If anyone at Mustang Armament would like this taken offline, it comes down immediately.
 
-The current site runs on **AmmoReady**, a hosted FFL e-commerce platform. AmmoReady's own
-customization documentation exposes no custom CSS, no theme editing and no template access — so most
-of what's wrong with the current site is not something anyone can fix inside it. That is the finding
-the concept is built to demonstrate.
+## What's here — three layouts × three styles
 
-The single largest defect: product photographs exist on the CDN at **5303×1801** and are served to
-visitors at **230×150**.
+Nine views, rendered from one shared content model.
 
-## Running it
+| Layout | The argument it makes |
+|---|---|
+| **`gallery.html`** | The photography *is* the product |
+| **`heritage.html`** | Twenty-seven years is the reason to trust it |
+| **`spec.html`** | Purpose-built, and here are the numbers |
 
-Static HTML and CSS, no build step and no dependencies.
+Each layout renders in three visual styles, switchable live from the bar at the top of every page:
+
+| Style | What it is |
+|---|---|
+| **Neutral** | Dark premium. Belongs to neither owner, so it stays the default |
+| **Creator** | Pure black, violet→cyan gradient, extended italic caps — the register of the channels the new partners work in |
+| **Mustang** | A **light** theme preserving the existing marks: horse head, flag, black/red/white, condensed caps |
+
+The chosen style persists across layouts, so you can hold a style and walk the layouts, or hold a
+layout and walk the styles.
+
+Three layouts exist because there are three genuinely defensible answers to *why buy from Mustang* —
+and choosing one on their behalf would be handing over a preference dressed as advice.
+
+## Files
+
+- `index.html` — front door: what this is, and the nine views
+- `about.html` — non-affiliation, what's real and what isn't, takedown statement
+- `data.js` — the shared content model: catalog, thesis, specifications, finishes
+- `theme.css` — all three themes plus shared structure, switched by `[data-theme]`
+- `chrome.js` — the mockup banner, layout/style switchers, shared renderers
+- `robots.txt` — disallows everything
+
+## What's real and what isn't
+
+**Real** — the twelve rifles, with their actual names, prices, chamberings, barrel lengths and
+finishes, read from the live site on **2 August 2026**. The photography, hotlinked from Mustang's own
+Filestack CDN at the resolution the files actually hold. The engineering specifications and
+quotations, taken from the founder's own on-camera walkthrough.
+
+**Not real** — every cart, account, checkout and button. All inert.
+
+**The defect this exists to demonstrate:** the product photographs sit on the CDN at **5303×1801**
+and the live site requests them at **230×150**.
+
+## Running it locally
+
+Static HTML, CSS and JS. No build step, no dependencies, no package manager.
 
 ```bash
 python3 -m http.server 8899
-# then open http://localhost:8899/index.html
+# then open http://localhost:8899/
 ```
 
-Two external dependencies at runtime, both by design: Google Fonts (Barlow Condensed, Inter) and
-Mustang Armament's existing Filestack CDN for imagery.
+Two runtime dependencies, both deliberate: Google Fonts (Inter, Archivo, Oswald) and Mustang
+Armament's existing Filestack CDN for imagery.
 
 ## Honest limits
 
-- Product data, prices and photography were read from the live site on **2 August 2026** and are a
-  snapshot — they are not synced.
-- Every claim about the current site was verified against the live page or its source. Every claim
-  about a third-party platform, processor or distributor in `why.html` is marked with how strongly
-  it's sourced (`verified` / `secondary` / `unconfirmed`).
-- Fields that require information I did not have — street address, phone, hours, FFL number,
-  financing rate — are marked in amber in the concept rather than invented.
-- The stack research hit its fetch ceiling. Notably unconfirmed: what the AmmoReady API actually
-  exposes, and BigCommerce's firearms position against its own primary terms. Both are flagged in
-  `why.html` as things to confirm before committing money.
+- Catalog data and photography are a **snapshot** taken 2 August 2026. Nothing is synced.
+- Every claim about the current site was verified against the live page or its source.
+- Fields requiring information not publicly available — street address, phone, hours, FFL number,
+  financing rate — are left as placeholders rather than invented.
+- Verified on desktop and on a phone. Not tested in Safari, or in any browser older than current.
 
 ## Not affiliated
 
-Not affiliated with or endorsed by Mustang Armament & Consulting. Their products, prices, photography,
-logo and copy are used here solely to illustrate a design concept for their own consideration.
+Not affiliated with or endorsed by Mustang Armament & Consulting LLC. Their products, prices,
+photography, logo and copy are used here solely to illustrate a design concept for their own
+consideration, and are removed on request.
