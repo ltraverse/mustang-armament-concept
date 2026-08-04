@@ -112,5 +112,5 @@ function siteFooter() {
 }
 
 function mockNote(text) {
-  return `<div class="wrap" style="padding-bottom:2.5rem"><div class="notebox">${text}</div></div>`;
+  return `<div class="wrap" style="padding:1.6rem 0 2.2rem"><div class="notebox">${text}</div></div>`;
 }

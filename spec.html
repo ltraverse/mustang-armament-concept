@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="theme.css">
 <script src="data.js"></script><script src="chrome.js"></script>
 <style>
-.shero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,400px),1fr)); gap: clamp(1.6rem,3vw,3rem); align-items: center; padding: clamp(2.6rem,5vw,4.4rem) 0; border-bottom: 1px solid var(--line); }
+.shero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,400px),1fr)); gap: clamp(1.6rem,3vw,3rem); align-items: center; padding: clamp(2.4rem,4.5vw,3.8rem) 0 clamp(2rem,3.5vw,3rem); }
 .shero h1 { font-size: clamp(1.95rem,4.4vw,3.4rem); max-width: 22ch; }
 .shero .lede { margin-top: 1.1rem; }
 .shero-img { border-radius: var(--radius); overflow: hidden; background: var(--img-bg); border: 1px solid var(--line); }
@@ -25,7 +25,7 @@
 .vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px),1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .vs-col { background: var(--bg-2); padding: clamp(1.3rem,2.6vw,2rem); }
 .vs-col.bad { background: var(--bg-3); }
-.vs-col h3 { font-size: .8rem; letter-spacing: .13em; margin-bottom: 1rem; color: var(--fg-faint); }
+.vs-col h3 { font-size: .8rem; letter-spacing: .13em; margin-bottom: 1rem; color: var(--fg-dim); }
 .vs-col.good h3 { color: var(--accent); }
 .vs-col li { margin-bottom: .55rem; color: var(--fg-dim); font-size: .95rem; }
 .vs-col ul { margin: 0; padding-left: 1.05rem; }
@@ -47,8 +47,8 @@ table.cat .pr { font-family: var(--display); font-weight: var(--d-weight); font-
 table.cat .cl { color: var(--accent); font-size: .715rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
 .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background: var(--accent); margin-right:.4rem; }
 .dot.out { background: var(--fg-faint); }
-.numstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-.num { background: var(--bg); padding: 1.6rem 1.1rem; }
+.numstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.num { background: var(--bg-2); padding: 1.5rem 1.25rem; }
 .num .nn { font-family: var(--display); font-weight: var(--d-weight); font-stretch: var(--d-stretch); font-style: var(--d-style); font-size: 2.2rem; line-height:1; color: var(--accent); }
 .num .nl { font-size: .765rem; color: var(--fg-dim); margin-top: .4rem; }
 </style>
@@ -78,12 +78,12 @@ ${siteHeader()}
 
 ${mockNote(`<b>Layout 3 of 3 — "Spec Sheet."</b> Same catalog again, third argument: the buyer comparing builds on numbers. Every specification below is quoted from Brian's own walkthrough on camera — none of it is on the current website. This is deliberately the register Nick's audience already speaks in.`)}
 
-<div class="numstrip">
+<div class="wrap"><div class="numstrip">
   <div class="num"><div class="nn">7075</div><div class="nl">billet aluminium, US sourced, machined in house</div></div>
   <div class="num"><div class="nn">0</div><div class="nl">play between upper, lower and handguard</div></div>
   <div class="num"><div class="nn">2</div><div class="nl">chamberings — 5.56 NATO and .300 Blackout</div></div>
   <div class="num"><div class="nn">12</div><div class="nl">rifles in stock, ${money(lo)}–${money(hi)}</div></div>
-</div>
+</div></div>
 
 <section>
   <div class="wrap">
