@@ -1,0 +1,286 @@
+/* ============================================================
+   Mustang Armament mockup — three themes, one structure.
+   Themes are switched by [data-theme] on <html>.
+   Layout files supply structure; this file supplies everything visual.
+   ============================================================ */
+
+/* ---------- THEME 1 · NEUTRAL — dark premium. Belongs to neither owner. */
+:root,
+[data-theme="neutral"] {
+  --bg:        #0c0e10;
+  --bg-2:      #14171a;
+  --bg-3:      #1c2024;
+  --fg:        #f2f4f6;
+  --fg-dim:    #97a0a8;
+  --fg-faint:  #5d666e;
+  --accent:    #c8102e;
+  --accent-2:  #c8102e;
+  --accent-fg: #ffffff;
+  --line:      #262b30;
+  --grad:      linear-gradient(90deg, #c8102e, #c8102e);
+  --display:   'Archivo', system-ui, sans-serif;
+  --body:      'Inter', system-ui, sans-serif;
+  --d-weight:  800;
+  --d-spacing: -0.02em;
+  --d-transform: none;
+  --d-style:   normal;
+  --d-stretch: 100%;
+  --radius:    10px;
+  --shadow:    0 18px 50px rgba(0,0,0,.55);
+  --img-bg:    #1c2024;
+  --hero-tint: linear-gradient(180deg, rgba(12,14,16,.28) 0%, rgba(12,14,16,0) 30%, rgba(12,14,16,.62) 63%, rgba(12,14,16,.95) 88%, #0c0e10 100%);
+  --hero-scrim: linear-gradient(95deg, rgba(12,14,16,.94) 0%, rgba(12,14,16,.80) 32%, rgba(12,14,16,.30) 62%, rgba(12,14,16,0) 82%);
+  --theme-label: 'Neutral';
+}
+
+/* ---------- THEME 2 · CREATOR — the register of PewView / Honest Outlaw /
+   Fat Electrician. Pure black, violet→cyan gradient, alert red, extended
+   italic caps. Read off pewview.com. Gradient lives on structure, never on
+   prices or calibers. */
+[data-theme="creator"] {
+  --bg:        #000000;
+  --bg-2:      #08080b;
+  --bg-3:      #101016;
+  --fg:        #ffffff;
+  --fg-dim:    #9aa0b0;
+  --fg-faint:  #5b6070;
+  --accent:    #a855f7;
+  --accent-2:  #22d3ee;
+  --accent-fg: #ffffff;
+  --line:      #1c1c26;
+  --grad:      linear-gradient(100deg, #e11d2e 0%, #a855f7 42%, #3b82f6 72%, #22d3ee 100%);
+  --display:   'Archivo', system-ui, sans-serif;
+  --body:      'Inter', system-ui, sans-serif;
+  --d-weight:  900;
+  --d-spacing: -0.01em;
+  --d-transform: uppercase;
+  --d-style:   italic;
+  --d-stretch: 118%;
+  --radius:    4px;
+  --shadow:    0 22px 60px rgba(168,85,247,.16);
+  --img-bg:    #101016;
+  --hero-tint: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.66) 62%, rgba(0,0,0,.96) 88%, #000 100%);
+  --hero-scrim: linear-gradient(95deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.84) 34%, rgba(0,0,0,.34) 64%, rgba(0,0,0,0) 84%);
+  --theme-label: 'Creator';
+  --alert:     #e11d2e;
+}
+
+/* ---------- THEME 3 · MUSTANG — Brian's existing marks. LIGHT theme,
+   because mustangarmament.com is light and the white-brick product
+   photography is a real asset. Black + red + white, condensed caps,
+   utilitarian. Preserves his identity rather than replacing it. */
+[data-theme="mustang"] {
+  --bg:        #f6f6f4;
+  --bg-2:      #ffffff;
+  --bg-3:      #eceae6;
+  --fg:        #14161a;
+  --fg-dim:    #55595f;
+  --fg-faint:  #8b9096;
+  --accent:    #c8102e;
+  --accent-2:  #14161a;
+  --accent-fg: #ffffff;
+  --line:      #d8d5cf;
+  --grad:      linear-gradient(90deg, #c8102e, #8d0b20);
+  --display:   'Oswald', system-ui, sans-serif;
+  --body:      'Inter', system-ui, sans-serif;
+  --d-weight:  700;
+  --d-spacing: 0.01em;
+  --d-transform: uppercase;
+  --d-style:   normal;
+  --d-stretch: 100%;
+  --radius:    2px;
+  --shadow:    0 12px 34px rgba(20,22,26,.13);
+  --img-bg:    #ffffff;
+  --hero-tint: linear-gradient(180deg, rgba(246,246,244,0) 0%, rgba(246,246,244,0) 34%, rgba(246,246,244,.72) 64%, rgba(246,246,244,.97) 88%, #f6f6f4 100%);
+  --hero-scrim: linear-gradient(95deg, rgba(246,246,244,.96) 0%, rgba(246,246,244,.86) 34%, rgba(246,246,244,.40) 64%, rgba(246,246,244,0) 84%);
+  --theme-label: 'Mustang';
+}
+
+/* ============================ BASE ============================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  transition: background .28s ease, color .28s ease;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, .display {
+  font-family: var(--display);
+  font-weight: var(--d-weight);
+  letter-spacing: var(--d-spacing);
+  text-transform: var(--d-transform);
+  font-style: var(--d-style);
+  font-stretch: var(--d-stretch);
+  line-height: 1.03;
+  margin: 0;
+}
+h1 { font-size: clamp(2.4rem, 6.4vw, 5rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.9rem); }
+h3 { font-size: 1.06rem; line-height: 1.25; }
+
+.wrap { width: min(1240px, 92vw); margin-inline: auto; }
+.narrow { width: min(760px, 92vw); margin-inline: auto; }
+section { padding: clamp(3.4rem, 7vw, 6.5rem) 0; }
+
+.eyebrow {
+  font-family: var(--body);
+  font-size: .715rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin-bottom: .95rem;
+}
+.lede { color: var(--fg-dim); font-size: 1.09rem; max-width: 60ch; }
+.rule { height: 3px; width: 62px; background: var(--grad); border: 0; margin: 1.1rem 0 0; }
+
+/* accent text — gradient in creator, flat elsewhere */
+.accent-text {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme="mustang"] .accent-text,
+[data-theme="neutral"] .accent-text { -webkit-text-fill-color: initial; color: var(--accent); background: none; }
+
+/* ============================ CHROME ============================ */
+#mockbar {
+  position: sticky; top: 0; z-index: 90;
+  background: #101418; color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+#mockbar .mb-in {
+  width: min(1240px, 94vw); margin-inline: auto;
+  display: flex; align-items: center; gap: 1rem;
+  padding: .5rem 0; flex-wrap: wrap;
+  font-size: .755rem;
+}
+#mockbar .mb-tag {
+  background: #ffcf2d; color: #101418;
+  font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: .2rem .5rem; border-radius: 3px; font-size: .66rem; white-space: nowrap;
+}
+#mockbar .mb-txt { color: #b9c2ca; }
+#mockbar .mb-txt b { color: #fff; font-weight: 600; }
+#mockbar .mb-sp { flex: 1 1 auto; }
+.sw { display: flex; align-items: center; gap: .3rem; }
+.sw-lab {
+  color: #7d8892; text-transform: uppercase; letter-spacing: .13em;
+  font-size: .625rem; font-weight: 700; margin-right: .12rem;
+}
+.sw a {
+  padding: .27rem .6rem; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,.17);
+  color: #cdd5db; font-size: .715rem; font-weight: 600;
+  white-space: nowrap; transition: all .16s;
+}
+.sw a:hover { border-color: rgba(255,255,255,.45); color: #fff; }
+.sw a[aria-current="true"] { background: #fff; color: #101418; border-color: #fff; }
+
+/* ============================ SITE HEADER ============================ */
+.util {
+  border-bottom: 1px solid var(--line);
+  font-size: .72rem; color: var(--fg-faint);
+  letter-spacing: .04em;
+}
+.util .wrap { display: flex; gap: 1.2rem; padding: .55rem 0; flex-wrap: wrap; }
+.util .sp { flex: 1 1 auto; }
+
+.nav { border-bottom: 1px solid var(--line); position: relative; }
+.nav .wrap { display: flex; align-items: center; gap: clamp(.9rem, 2.4vw, 2rem); padding: 1rem 0; }
+.brand { display: flex; align-items: center; gap: .65rem; margin-right: auto; }
+.brand img { height: 46px; width: auto; }
+[data-theme="neutral"] .brand img,
+[data-theme="creator"] .brand img {
+  background: #fff; padding: 5px 8px; border-radius: 4px;
+}
+.nav a.n {
+  font-family: var(--display); font-weight: var(--d-weight);
+  text-transform: uppercase; letter-spacing: .05em;
+  font-size: .795rem; color: var(--fg-dim);
+  font-stretch: var(--d-stretch);
+  padding-bottom: 2px; border-bottom: 2px solid transparent;
+}
+.nav a.n:hover { color: var(--fg); border-bottom-color: var(--accent); }
+.nav .cta {
+  font-family: var(--body); font-size: .74rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: .55rem .95rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-fg);
+}
+[data-theme="creator"] .nav .cta { background: var(--grad); }
+
+/* ============================ BUTTONS ============================ */
+.btn {
+  display: inline-block;
+  font-family: var(--body); font-weight: 700;
+  font-size: .775rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .82rem 1.5rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-fg);
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform .14s, filter .14s;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.09); }
+[data-theme="creator"] .btn { background: var(--grad); }
+.btn.ghost { background: none; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--fg-dim); }
+
+/* ============================ PRODUCT CARD ============================ */
+.grid { display: grid; gap: clamp(1rem, 1.9vw, 1.7rem); }
+.g3 { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+.card-img { position: relative; background: var(--img-bg); aspect-ratio: 16/10; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.card:hover .card-img img { transform: scale(1.045); }
+.tag {
+  position: absolute; top: .6rem; left: .6rem; z-index: 2;
+  font-size: .625rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase;
+  padding: .22rem .5rem; border-radius: 3px;
+  background: var(--accent); color: var(--accent-fg);
+}
+.tag.out { background: var(--fg-faint); }
+.card-b { padding: 1.05rem 1.15rem 1.25rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.cal {
+  font-size: .655rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--accent);
+}
+.card-b h3 { flex: 1; }
+.price { font-family: var(--display); font-weight: var(--d-weight); font-size: 1.5rem; letter-spacing: -.01em; font-style: normal; font-stretch: 100%; text-transform: none; }
+.fin { font-size: .715rem; color: var(--fg-faint); }
+
+/* ============================ MOCK NOTE ============================ */
+.notebox {
+  border: 1px dashed var(--line);
+  border-left: 3px solid #ffcf2d;
+  background: var(--bg-2);
+  padding: 1.1rem 1.3rem;
+  border-radius: var(--radius);
+  font-size: .875rem; color: var(--fg-dim);
+}
+.notebox b { color: var(--fg); }
+
+footer { border-top: 1px solid var(--line); padding: 3rem 0 4rem; color: var(--fg-faint); font-size: .84rem; }
+footer .wrap { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+footer h4 { font-family: var(--display); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--fg); margin: 0 0 .7rem; }
+footer a { display: block; padding: .18rem 0; color: var(--fg-faint); }
+footer a:hover { color: var(--accent); }

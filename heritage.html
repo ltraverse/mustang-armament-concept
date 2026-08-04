@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mustang Armament — Heritage layout — unofficial mockup</title>
+<meta name="description" content="Twenty-seven years in the Marine Corps. Fifteen of them as an armorer. Every Mustang rifle is the end of that argument.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mustang Armament — Built by a Marine Armorer">
+<meta property="og:description" content="Fifteen years being handed rifles that clank. Twelve more learning how to fix them.">
+<meta property="og:image" content="https://cdn.filestackcontent.com/AUcm0ze0SHM76x9FhaHgpz/resize=width:1200/cache=expiry:max/https://cdn.filestackcontent.com/TjuVUoYkQka7SHTNpO8I">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="data.js"></script><script src="chrome.js"></script>
+<style>
+.hhero { padding: clamp(3.5rem,8vw,7rem) 0 clamp(2.5rem,5vw,4rem); border-bottom: 1px solid var(--line); }
+.hhero h1 { max-width: 24ch; font-size: clamp(2.1rem,5.2vw,4.1rem); }
+.hhero .lede { font-size: 1.18rem; margin-top: 1.5rem; }
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,360px),1fr)); gap: clamp(2rem,4vw,3.6rem); align-items: start; }
+.story p { color: var(--fg-dim); font-size: 1.06rem; }
+.story p.first::first-letter { font-family: var(--display); font-weight: var(--d-weight); font-size: 3.3rem; line-height: .82; float: left; margin: .12em .1em 0 0; color: var(--accent); }
+.pull { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem 1.4rem; margin: 2rem 0; }
+.pull q { display: block; font-family: var(--display); font-weight: var(--d-weight); text-transform: var(--d-transform); font-style: var(--d-style); font-stretch: var(--d-stretch); font-size: clamp(1.25rem,2.3vw,1.85rem); line-height: 1.14; quotes: none; }
+.pull cite { display: block; font-family: var(--body); font-style: normal; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-faint); margin-top: .8rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+.fact { background: var(--bg); padding: clamp(1.4rem,3vw,2.3rem) 1.3rem; text-align: center; }
+.fact .fn { font-family: var(--display); font-weight: var(--d-weight); font-stretch: var(--d-stretch); font-style: var(--d-style); font-size: clamp(2.4rem,5vw,3.6rem); line-height: 1; color: var(--accent); }
+.fact .fl { font-size: .8rem; color: var(--fg-dim); margin-top: .5rem; }
+.chesty { background: var(--bg-3); border-radius: var(--radius); padding: clamp(1.4rem,3vw,2.2rem); border-left: 3px solid var(--accent); }
+.portrait { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--img-bg); }
+.portrait img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.vouch-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+.vcard { border-top: 3px solid var(--accent); padding-top: 1rem; }
+.vcard .vw { font-family: var(--display); font-weight: var(--d-weight); text-transform: uppercase; font-stretch: var(--d-stretch); font-style: var(--d-style); font-size: 1rem; }
+.vcard .vt { color: var(--fg-dim); font-size: .92rem; margin-top: .35rem; }
+</style>
+</head>
+<body>
+<script>buildChrome('heritage')</script>
+<div id="site"></div>
+<script>
+const P = PRODUCTS;
+document.getElementById('site').innerHTML = `
+
+${siteHeader()}
+
+<div class="hhero"><div class="wrap">
+  <div class="eyebrow">${HERITAGE.eyebrow}</div>
+  <h1>${HERITAGE.headline}</h1>
+  <p class="lede">${HERITAGE.chesty}</p>
+</div></div>
+
+${mockNote(`<b>Layout 2 of 3 — "Heritage."</b> Same catalog, same photographs, different argument: the reason to buy is <i>who builds it</i>. Everything here is quoted from what Brian said on camera. On the live site this story is three lines in a footer paragraph that ends in "Continue Reading."`)}
+
+<div class="facts">
+  ${FACTS.map(f => `<div class="fact"><div class="fn">${f.n}</div><div class="fl">${f.l}</div></div>`).join('')}
+</div>
+
+<section>
+  <div class="wrap story">
+    <div>
+      ${HERITAGE.body.map((b,i) => `<p class="${i===0?'first':''}">${b}</p>`).join('')}
+      <div class="pull">
+        <q>${HERITAGE.pullquote}</q>
+        <cite>${HERITAGE.pullattr}</cite>
+      </div>
+      <div class="chesty">
+        <div class="eyebrow" style="margin-bottom:.5rem">The Chesty Series</div>
+        ${HERITAGE.chesty} Lieutenant General Lewis "Chesty" Puller is the most decorated Marine in the history of the Corps. The name is not decoration.
+      </div>
+    </div>
+    <div>
+      <div class="portrait"><img src="${img(P[2].h, 1400)}" alt="Battle-worn FDE Chesty rifle"></div>
+      <p style="color:var(--fg-faint);font-size:.82rem;margin-top:.8rem">${P[2].finish} — ${P[2].bbl} ${P[2].series}, ${P[2].cal}. Photographed by Mustang. Shown here at the resolution the file actually holds.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="eyebrow">What came out of it</div>
+    <h2>Every rifle is the end of that argument.</h2>
+    <hr class="rule">
+    <p class="lede" style="margin-top:1.2rem">${THESIS.sub}</p>
+    <div class="grid g3" style="margin-top:2.4rem">
+      ${P.slice(0,6).map(p => productCard(p, 900)).join('')}
+    </div>
+    <div style="margin-top:2rem"><a class="btn ghost" href="#rifles">See all twelve in stock</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow" style="text-align:center">
+    <div class="eyebrow">${VOUCH.line}</div>
+    <h2>Then three people who had never spoken about it agreed.</h2>
+    <hr class="rule" style="margin-inline:auto">
+  </div>
+  <div class="wrap">
+    <div class="vouch-row">
+      ${VOUCH.items.map(v => `<div class="vcard"><div class="vw">${v.who}</div><div class="vt">${v.what}</div></div>`).join('')}
+    </div>
+    <p class="lede" style="margin-top:1.8rem">${VOUCH.note}</p>
+  </div>
+</section>
+
+<section id="rifles" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="eyebrow">In stock now</div>
+    <h2>Twelve rifles, ready to ship.</h2>
+    <hr class="rule">
+    <div class="grid g4" style="margin-top:2.2rem">
+      ${P.map(p => productCard(p, 700)).join('')}
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="eyebrow">More than a store</div>
+    <h2>What else happens here.</h2>
+    <hr class="rule">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem">
+      ${SERVICES.map(s => `<div><h3 style="font-size:1.05rem;margin-bottom:.4rem">${s.n}</h3><div style="color:var(--fg-dim);font-size:.93rem">${s.d}</div></div>`).join('')}
+    </div>
+  </div>
+</section>
+
+${siteFooter()}
+`;
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mustang Armament — Gallery layout — unofficial mockup</title>
+
+<!-- Deliberately filled. On the real site every one of these is an empty
+     string, which is why links to mustangarmament.com post as bare URLs. -->
+<meta name="description" content="Hand-built billet AR rifles, machined in house and delivered sighted, tuned and ready to shoot. Fredericksburg, Virginia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mustang Armament — Hand-Built Billet AR Rifles">
+<meta property="og:description" content="Sighted, tuned, torqued, ready to shoot. Built by a Marine armorer with 27 years in.">
+<meta property="og:image" content="https://cdn.filestackcontent.com/AUcm0ze0SHM76x9FhaHgpz/resize=width:1200/cache=expiry:max/https://cdn.filestackcontent.com/b5FsL4dRQSuKnN19dord">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="data.js"></script><script src="chrome.js"></script>
+
+<style>
+.hero { position: relative; min-height: min(74vh, 720px); display: flex; align-items: flex-end; overflow: hidden; }
+.hero-img { position: absolute; inset: 0; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero-img::after { content:''; position: absolute; inset: 0; background: var(--hero-tint); }
+.hero-img::before { content:''; position: absolute; inset: 0; z-index: 1; background: var(--hero-scrim); }
+.hero-in { z-index: 2; }
+.hero h1 { text-wrap: balance; }
+[data-theme="creator"] .hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); }
+.hero-in { position: relative; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+
+.hero h1 { max-width: 20ch; }
+.hero .lede { margin-top: 1.3rem; font-size: 1.16rem; }
+.hero-cta { display: flex; gap: .7rem; margin-top: 1.9rem; flex-wrap: wrap; }
+
+.fin-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.fin-cell { background: var(--bg-2); padding: 1.15rem 1.2rem; }
+.fin-cell .fn { font-family: var(--display); font-weight: var(--d-weight); text-transform: uppercase; font-stretch: var(--d-stretch); font-style: var(--d-style); font-size: 1rem; }
+.fin-cell .fd { font-size: .8rem; color: var(--fg-dim); margin-top: .2rem; }
+
+.vouch { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.4rem; margin-top: 2rem; }
+.vcard { border-top: 3px solid var(--accent); padding-top: 1rem; }
+.vcard .vw { font-family: var(--display); font-weight: var(--d-weight); text-transform: uppercase; font-stretch: var(--d-stretch); font-style: var(--d-style); font-size: 1.02rem; }
+.vcard .vt { color: var(--fg-dim); font-size: .93rem; margin-top: .35rem; }
+
+.showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,430px),1fr)); gap: 1px; background: var(--line); }
+.sc { position: relative; aspect-ratio: 4/3; background: var(--img-bg); overflow: hidden; }
+.sc img { width:100%; height:100%; object-fit: cover; transition: transform .6s; }
+.sc:hover img { transform: scale(1.05); }
+.sc .lab { position: absolute; left: 0; bottom: 0; padding: .7rem 1rem; background: linear-gradient(0deg, rgba(0,0,0,.8), transparent); color:#fff; font-family: var(--display); font-weight: var(--d-weight); text-transform: uppercase; font-size: .84rem; letter-spacing:.06em; width: 100%; }
+.svcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; }
+</style>
+</head>
+<body>
+<script>buildChrome('gallery')</script>
+<div id="site"></div>
+
+<script>
+const P = PRODUCTS;
+document.getElementById('site').innerHTML = `
+
+${siteHeader()}
+
+<div class="hero">
+  <div class="hero-img"><img src="${img(P[0].h, 2200)}" alt=""></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow">Fredericksburg, Virginia — federally licensed manufacturer</div>
+    <h1>${THESIS.headline}</h1>
+    <p class="lede">${THESIS.sub}</p>
+    <div class="hero-cta">
+      <a class="btn" href="#rifles">See what's in stock</a>
+      <a class="btn ghost" href="#built">How it's built</a>
+    </div>
+  </div>
+</div>
+
+${mockNote(`<b>Layout 1 of 3 — "Gallery."</b> The argument here is that the photography <i>is</i> the product. The images on this page are Mustang's own files, pulled from Mustang's own CDN, at the resolution they were actually shot. On the live site the identical files are requested at <b>230&times;150</b>. Nothing was retouched. Use the <b>Style</b> switch above to see this same layout in three visual directions.`)}
+
+<section id="rifles">
+  <div class="wrap">
+    <div class="eyebrow">In stock now</div>
+    <h2>Twelve rifles, ready to ship.</h2>
+    <hr class="rule">
+    <p class="lede" style="margin-top:1.2rem">Every one of these exists right now. On the current site all twelve live inside a single horizontal slider that shows four at a time and stops the page scrolling when you hover it.</p>
+    <div class="grid g3" style="margin-top:2.4rem">
+      ${P.map(p => productCard(p, 900)).join('')}
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="eyebrow">Finishes</div>
+    <h2>No two of them look alike.</h2>
+    <hr class="rule">
+    <div class="fin-strip" style="margin-top:2rem">
+      ${FINISHES.map(f => `<div class="fin-cell"><div class="fn">${f.n}</div><div class="fd">${f.d}</div></div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<div class="showcase">
+  ${[P[0],P[6],P[2],P[8]].map(p => `<div class="sc"><img loading="lazy" src="${img(p.h,1500)}" alt=""><span class="lab">${p.finish} — ${p.bbl} ${p.series}</span></div>`).join('')}
+</div>
+
+<section id="built">
+  <div class="wrap">
+    <div class="eyebrow">${THESIS.kicker ? 'What you are actually buying' : ''}</div>
+    <h2 style="max-width:26ch">A finished rifle. Not a project with a shopping list attached.</h2>
+    <hr class="rule">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:2.2rem;margin-top:2.2rem">
+      <div>
+        ${THESIS.quotes.map(q => `<p style="font-size:1.12rem;color:var(--fg);margin:0 0 1.1rem;padding-left:1rem;border-left:2px solid var(--accent)">${q.t}</p>`).join('')}
+      </div>
+      <div>
+        <div class="eyebrow">What everyone else ships</div>
+        <ul style="color:var(--fg-dim);padding-left:1.1rem;margin:.4rem 0 1.2rem">
+          ${THESIS.against.map(a => `<li style="margin-bottom:.45rem">${a}</li>`).join('')}
+        </ul>
+        <p style="font-family:var(--display);font-weight:var(--d-weight);text-transform:var(--d-transform);font-style:var(--d-style);font-stretch:var(--d-stretch);font-size:1.15rem;line-height:1.2;color:var(--accent)">${THESIS.kicker}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="eyebrow">${VOUCH.line}</div>
+    <h2>Three people who had no reason to agree.</h2>
+    <hr class="rule">
+    <div class="vouch">
+      ${VOUCH.items.map(v => `<div class="vcard"><div class="vw">${v.who}</div><div class="vt">${v.what}</div></div>`).join('')}
+    </div>
+    <p class="lede" style="margin-top:1.8rem">${VOUCH.note}</p>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="eyebrow">More than a store</div>
+    <h2>What else happens here.</h2>
+    <hr class="rule">
+    <div class="svcs" style="margin-top:2rem">
+      ${SERVICES.map(s => `<div><h3 style="font-size:1.05rem;margin-bottom:.4rem">${s.n}</h3><div style="color:var(--fg-dim);font-size:.93rem">${s.d}</div></div>`).join('')}
+    </div>
+  </div>
+</section>
+
+${siteFooter()}
+`;
+</script>
+</body>
+</html>
